@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1400" viewBox="0 0 1400 1400">
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#101c2c"/><stop offset="1" stop-color="#254b66"/></linearGradient>
+ <linearGradient id="glow" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0c77b"/><stop offset="1" stop-color="#d88952"/></linearGradient>
+</defs>
+<rect width="1400" height="1400" fill="url(#bg)"/>
+<circle cx="1120" cy="260" r="290" fill="#42647a" opacity=".22"/>
+<circle cx="260" cy="1180" r="400" fill="#42647a" opacity=".2"/>
+<g fill="none" stroke="#f0c77b" opacity=".75" stroke-width="5">
+ <path d="M170 300 C380 130 600 130 810 300 S1240 470 1320 250"/>
+ <path d="M120 370 C350 190 580 190 800 370 S1190 540 1330 340" opacity=".5"/>
+</g>
+<g transform="translate(700 510)">
+ <circle r="190" fill="none" stroke="url(#glow)" stroke-width="18"/>
+ <path d="M-70 -85 Q0 -160 70 -85 L70 80 Q0 155 -70 80Z" fill="none" stroke="#fff" stroke-width="20" stroke-linejoin="round"/>
+ <path d="M-125 -20 V20 Q-125 120 0 120 Q125 120 125 20 V-20" fill="none" stroke="#fff" stroke-width="18" stroke-linecap="round"/>
+ <path d="M0 120 V175 M-70 175 H70" stroke="#fff" stroke-width="18" stroke-linecap="round"/>
+ <path d="M-30 -55 L-30 55 L65 0Z" fill="url(#glow)"/>
+</g>
+<text x="700" y="850" fill="#fff" font-family="Arial,Helvetica,sans-serif" font-size="94" font-weight="700" text-anchor="middle" letter-spacing="3">MA REVUE</text>
+<text x="700" y="960" fill="#f0c77b" font-family="Arial,Helvetica,sans-serif" font-size="94" font-weight="700" text-anchor="middle" letter-spacing="3">EN PODCAST</text>
+<text x="700" y="1080" fill="#dbe5ed" font-family="Arial,Helvetica,sans-serif" font-size="52" text-anchor="middle">CAMILLE &amp; ALEX</text>
+<text x="700" y="1170" fill="#aebfce" font-family="Arial,Helvetica,sans-serif" font-size="32" text-anchor="middle" letter-spacing="8">L'ACTUALITÉ EN PERSPECTIVE</text>
+</svg>

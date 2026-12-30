@@ -2,12 +2,13 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd">
 <channel>
 
+
   <title>Ma revue en podcast — Camille &amp; Alex</title>
   <link>https://benoitchapheau-gif.github.io/Revue/podcast.html</link>
   <description>Une revue de presse mondiale, mise en perspective et racontée à deux voix. Camille présente, Alex questionne. Nouvel épisode chaque jour.</description>
   <language>fr-FR</language>
   <copyright>© Ma revue en podcast</copyright>
-  <lastBuildDate>Wed, 30 Dec 2026 16:44:00 GMT</lastBuildDate>
+  <lastBuildDate>Wed, 30 Dec 2026 17:04:30 GMT</lastBuildDate>
   
   <atom:link href="https://benoitchapheau-gif.github.io/Revue/feed.xml" rel="self" type="application/rss+xml"/>
   <itunes:author>Ma revue en podcast</itunes:author>
@@ -21,9 +22,9 @@
     <description>La revue de presse mondiale en dialogue entre Camille et Alex. Épisode du 30 décembre 2026.</description>
     <guid isPermaLink="false">ma-revue-camille-alex-2026-12-30</guid>
     <pubDate>Wed, 30 Dec 2026 07:00:00 GMT</pubDate>
-    <enclosure url="https://github.com/benoitchapheau-gif/Revue/releases/download/podcast-latest/revue-2026-12-30.mp3" length="11339256" type="audio/mpeg"/>
+    <enclosure url="https://github.com/benoitchapheau-gif/Revue/releases/download/podcast-latest/revue-2026-12-30.mp3" length="7085304" type="audio/mpeg"/>
     <itunes:author>Ma revue en podcast</itunes:author>
-    <itunes:duration>708</itunes:duration>
+    <itunes:duration>442</itunes:duration>
     <itunes:episodeType>full</itunes:episodeType>
   </item>
 </channel>

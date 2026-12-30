@@ -102,7 +102,7 @@ function decouper(turns, max = 3300) {
   let chunk = [];
   let length = 0;
   for (const turn of turns) {
-    const pieces = turn.texte.match(/[\\s\\S]{1,3000}/g) || [];
+    const pieces = turn.texte.match(/[\s\S]{1,3000}/g) || [];
     for (const piece of pieces) {
       if (length + piece.length > max && chunk.length) {
         chunks.push(chunk);
@@ -160,7 +160,7 @@ async function lireBloc(chunk, index, total) {
   return audioParts.map(part => extractPcm(Buffer.from(part.inlineData.data, "base64")));
 }
 
-const revue = (await fs.readFile(sourcePath, "utf8")).replace(/^\\uFEFF/, "").trim();
+const revue = (await fs.readFile(sourcePath, "utf8")).replace(/^\uFEFF/, "").trim();
 if (!revue) throw new Error("Le fichier source est vide.");
 
 console.log("Lecture du script : " + sourcePath + " (" + revue.length + " caractères).");
@@ -175,7 +175,7 @@ for (let i = 0; i < chunks.length; i++) audio.push(...await lireBloc(chunks[i], 
 const pcm = Buffer.concat(audio);
 if (pcm.length < 10000) throw new Error("Le flux audio assemblé est anormalement court.");
 await fs.mkdir(path.dirname(outputPath), { recursive: true });
-const pcmPath = outputPath.replace(/\\.mp3$/i, ".pcm");
+const pcmPath = outputPath.replace(/\.mp3$/i, ".pcm");
 await fs.writeFile(pcmPath, pcm);
 await new Promise((resolve, reject) => {
   const ffmpeg = spawn("ffmpeg", [

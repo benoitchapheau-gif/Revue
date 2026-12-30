@@ -45,21 +45,50 @@ jobs:
           fi
           if [ -z "$SCRIPT_PATH" ] || [ ! -f "$SCRIPT_PATH" ]; then echo 'Aucun TXT trouvé dans incoming/'; exit 1; fi
           echo "path=$SCRIPT_PATH" >> "$GITHUB_OUTPUT"
+          BASENAME="$(basename "$SCRIPT_PATH" .txt)"
+          if [[ "$BASENAME" =~ (20[0-9]{2}-[0-9]{2}-[0-9]{2}) ]]; then
+            DATE="${BASH_REMATCH[1]}"
+          else
+            DATE="$(date -u +%F)"
+          fi
+          echo "date=$DATE" >> "$GITHUB_OUTPUT"
+          echo "episode=output/revue-$DATE.mp3" >> "$GITHUB_OUTPUT"
       - name: Générer le dialogue et les voix
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           mkdir -p output
-          node scripts/generate-podcast.mjs "${{ steps.script.outputs.path }}" output/dernier-podcast.mp3
-      - name: Publier le MP3 dans la release permanente
+          node scripts/generate-podcast.mjs "${{ steps.script.outputs.path }}" "${{ steps.script.outputs.episode }}"
+          cp "${{ steps.script.outputs.episode }}" output/dernier-podcast.mp3
+      - name: Calculer la durée audio
+        id: audio
+        run: |
+          DURATION="$(ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 "${{ steps.script.outputs.episode }}" | awk '{printf "%d", $1}')"
+          SIZE="$(stat -c%s "${{ steps.script.outputs.episode }}")"
+          echo "duration=$DURATION" >> "$GITHUB_OUTPUT"
+          echo "size=$SIZE" >> "$GITHUB_OUTPUT"
+      - name: Archiver l'épisode et publier le dernier MP3
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           if ! gh release view podcast-latest >/dev/null 2>&1; then
-            gh release create podcast-latest --title 'Dernier podcast Camille & Alex' --notes 'Dernier épisode généré automatiquement. Le MP3 est remplacé à chaque génération.'
+            gh release create podcast-latest --title 'Ma revue en podcast — Camille & Alex' --notes 'Archive des épisodes du podcast. Chaque nouvel épisode est ajouté ici.'
           fi
+          gh release upload podcast-latest "${{ steps.script.outputs.episode }}" --clobber
           gh release upload podcast-latest output/dernier-podcast.mp3 --clobber
+      - name: Mettre à jour le flux RSS
+        run: |
+          node scripts/update-feed.mjs "${{ steps.script.outputs.path }}" "${{ steps.script.outputs.episode }}" "${{ steps.audio.outputs.duration }}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add feed.xml
+          if ! git diff --cached --quiet; then
+            git commit -m "Publier l'épisode RSS du ${{ steps.script.outputs.date }}"
+            git push
+          fi
       - name: Résumé
         run: |
-          echo '## Podcast généré' >> "$GITHUB_STEP_SUMMARY"
-          echo '- [Écouter / télécharger le dernier MP3](https://github.com/${{ github.repository }}/releases/download/podcast-latest/dernier-podcast.mp3)' >> "$GITHUB_STEP_SUMMARY"
+          echo '## Podcast généré et archivé' >> "$GITHUB_STEP_SUMMARY"
+          echo '- [Écouter le dernier MP3](https://github.com/${{ github.repository }}/releases/download/podcast-latest/dernier-podcast.mp3)' >> "$GITHUB_STEP_SUMMARY"
+          echo '- [S’abonner au flux RSS](https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/feed.xml)' >> "$GITHUB_STEP_SUMMARY"
+          echo '- [Consulter les épisodes](https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/podcast.html)' >> "$GITHUB_STEP_SUMMARY"

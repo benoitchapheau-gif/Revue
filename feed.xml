@@ -12,7 +12,7 @@
   <itunes:summary>La revue de presse mondiale en français, avec Camille et Alex. Actualité internationale, économie, société, technologie et géopolitique, avec contexte et nuances.</itunes:summary>
   <itunes:explicit>false</itunes:explicit>
   <itunes:category text="News"/>
-  <itunes:image href="https://benoitchapheau-gif.github.io/Revue/podcast-cover.png"/>
-  <image><url>https://benoitchapheau-gif.github.io/Revue/podcast-cover.png</url><title>Ma revue en podcast — Camille &amp; Alex</title><link>https://benoitchapheau-gif.github.io/Revue/podcast.html</link></image>
+  <itunes:image href="https://benoitchapheau-gif.github.io/Revue/podcast-cover.svg"/>
+  <image><url>https://benoitchapheau-gif.github.io/Revue/podcast-cover.svg</url><title>Ma revue en podcast — Camille &amp; Alex</title><link>https://benoitchapheau-gif.github.io/Revue/podcast.html</link></image>
 </channel>
 </rss>

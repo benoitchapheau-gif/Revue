@@ -63,7 +63,7 @@ items = items.slice(0, 100);
 const channelStart = xml.indexOf("<channel>");
 const header = xml.slice(0, channelStart + "<channel>".length);
 const channelContent = xml.slice(channelStart + "<channel>".length, channelEnd);
-const opening = channelContent.replace(/<lastBuildDate>[\s\S]*?<\/lastBuildDate>/, "").replace(/\s*<item>[\s\S]*?<\/item>/g, "").trimEnd();
+const opening = channelContent.replace(/<lastBuildDate>[\s\S]*?<\/lastBuildDate>/, "<lastBuildDate>" + new Date().toUTCString() + "</lastBuildDate>").replace(/\s*<item>[\s\S]*?<\/item>/g, "").trimEnd();
 const finalXml = header + "\n" + opening + "\n" + items.join("\n") + "\n</channel>\n</rss>\n";
 await fs.writeFile("feed.xml", finalXml, "utf8");
 console.log("Flux RSS mis à jour avec " + items.length + " épisode(s) : " + feedUrl);

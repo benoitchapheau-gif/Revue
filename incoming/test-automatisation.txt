@@ -1,0 +1,9 @@
+REVUE DE PRESSE — TEST TECHNIQUE
+
+Camille : Bonjour Alex. Aujourd’hui, nous vérifions simplement la chaîne de production audio de notre revue de presse.
+
+Alex : Exactement. Ce court bulletin sert à tester la transformation en dialogue, la génération des deux voix et la création du fichier MP3. Il ne s’agit pas d’une véritable édition d’actualité.
+
+Camille : Si tout fonctionne, nous pourrons ensuite automatiser la publication des véritables revues quotidiennes.
+
+Alex : C’est parti pour ce test technique.

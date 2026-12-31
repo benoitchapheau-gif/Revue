@@ -1,4 +1,4 @@
-name: Générer le podcast Camille & Alex
+name: Générer L'Essentiel du monde
 
 on:
   push:
@@ -72,7 +72,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           if ! gh release view podcast-latest >/dev/null 2>&1; then
-            gh release create podcast-latest --title 'Ma revue en podcast — Camille & Alex' --notes 'Archive des épisodes du podcast. Chaque nouvel épisode est ajouté ici.'
+            gh release create podcast-latest --title 'L'Essentiel du monde — Camille & Alex' --notes 'Archive des épisodes de L'Essentiel du monde. Chaque nouvel épisode est ajouté ici.'
           fi
           gh release upload podcast-latest "${{ steps.script.outputs.episode }}" --clobber
           gh release upload podcast-latest output/dernier-podcast.mp3 --clobber

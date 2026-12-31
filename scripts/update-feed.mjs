@@ -22,11 +22,11 @@ const duration = Math.max(0, Math.round(Number(durationArg) || 0));
 const esc = value => String(value).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&apos;");
 const item = `  <item>
     <title>${esc(title)}</title>
-    <description>${esc("La revue de presse mondiale en dialogue entre Camille et Alex. Épisode du " + dateFr + ".")}</description>
+    <description>${esc("L'Essentiel du monde, la revue de presse mondiale en dialogue entre Camille et Alex. Épisode du " + dateFr + ".")}</description>
     <guid isPermaLink="false">ma-revue-camille-alex-${date}</guid>
     <pubDate>${pubDate}</pubDate>
     <enclosure url="${esc(audioUrl)}" length="${size}" type="audio/mpeg"/>
-    <itunes:author>Ma revue en podcast</itunes:author>
+    <itunes:author>L'Essentiel du monde</itunes:author>
     <itunes:duration>${duration}</itunes:duration>
     <itunes:episodeType>full</itunes:episodeType>
   </item>`;
@@ -36,21 +36,21 @@ catch {
   xml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd">
 <channel>
-  <title>Ma revue en podcast — Camille &amp; Alex</title>
+  <title>L'Essentiel du monde — Camille &amp; Alex</title>
   <link>${base}/podcast.html</link>
   <description>Une revue de presse mondiale, mise en perspective et racontée à deux voix. Camille présente, Alex questionne. Nouvel épisode chaque jour.</description>
   <language>fr-FR</language>
-  <copyright>© Ma revue en podcast</copyright>
-  <managingEditor>contact@github.com (Ma revue en podcast)</managingEditor>
-  <webMaster>contact@github.com (Ma revue en podcast)</webMaster>
+  <copyright>© L'Essentiel du monde</copyright>
+  <managingEditor>contact@github.com (L'Essentiel du monde)</managingEditor>
+  <webMaster>contact@github.com (L'Essentiel du monde)</webMaster>
   <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
   <atom:link href="${feedUrl}" rel="self" type="application/rss+xml"/>
-  <itunes:author>Ma revue en podcast</itunes:author>
-  <itunes:summary>La revue de presse mondiale en français, avec Camille et Alex. Actualité internationale, économie, société, technologie et géopolitique, avec contexte et nuances.</itunes:summary>
+  <itunes:author>L'Essentiel du monde</itunes:author>
+  <itunes:summary>L'Essentiel du monde : la revue de presse mondiale en français, avec Camille et Alex. Actualité internationale, économie, société, technologie et géopolitique, avec contexte et nuances.</itunes:summary>
   <itunes:explicit>false</itunes:explicit>
   <itunes:category text="News"/>
   <itunes:image href="${coverUrl}"/>
-  <image><url>${coverUrl}</url><title>Ma revue en podcast — Camille &amp; Alex</title><link>${base}/podcast.html</link></image>
+  <image><url>${coverUrl}</url><title>L'Essentiel du monde — Camille &amp; Alex</title><link>${base}/podcast.html</link></image>
 </channel>
 </rss>`;
 }

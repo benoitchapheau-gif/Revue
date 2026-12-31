@@ -5,7 +5,7 @@ import { spawn } from "node:child_process";
 const API = "https://generativelanguage.googleapis.com/v1beta/models/";
 const MODELES_TEXTE = ["gemini-flash-latest", "gemini-3.5-flash-lite"];
 const MODELES_VOIX = ["gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"];
-const VOIX = { Camille: "Kore", Alex: "Puck" };
+const VOIX = { Camille: "Cleo", Alex: "Charon" };
 const API_KEY = process.env.GEMINI_API_KEY;
 
 if (!API_KEY) throw new Error("Secret GEMINI_API_KEY absent. Ajoute-le dans Settings > Secrets and variables > Actions.");

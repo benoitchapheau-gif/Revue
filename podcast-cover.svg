@@ -17,8 +17,8 @@
  <path d="M0 120 V175 M-70 175 H70" stroke="#fff" stroke-width="18" stroke-linecap="round"/>
  <path d="M-30 -55 L-30 55 L65 0Z" fill="url(#glow)"/>
 </g>
-<text x="700" y="850" fill="#fff" font-family="Arial,Helvetica,sans-serif" font-size="94" font-weight="700" text-anchor="middle" letter-spacing="3">MA REVUE</text>
-<text x="700" y="960" fill="#f0c77b" font-family="Arial,Helvetica,sans-serif" font-size="94" font-weight="700" text-anchor="middle" letter-spacing="3">EN PODCAST</text>
+<text x="700" y="850" fill="#fff" font-family="Arial,Helvetica,sans-serif" font-size="76" font-weight="700" text-anchor="middle" letter-spacing="2">L'ESSENTIEL</text>
+<text x="700" y="960" fill="#f0c77b" font-family="Arial,Helvetica,sans-serif" font-size="94" font-weight="700" text-anchor="middle" letter-spacing="3">DU MONDE</text>
 <text x="700" y="1080" fill="#dbe5ed" font-family="Arial,Helvetica,sans-serif" font-size="52" text-anchor="middle">CAMILLE &amp; ALEX</text>
-<text x="700" y="1170" fill="#aebfce" font-family="Arial,Helvetica,sans-serif" font-size="32" text-anchor="middle" letter-spacing="8">L'ACTUALITÉ EN PERSPECTIVE</text>
+<text x="700" y="1170" fill="#aebfce" font-family="Arial,Helvetica,sans-serif" font-size="32" text-anchor="middle" letter-spacing="8">CAMILLE & ALEX</text>
 </svg>

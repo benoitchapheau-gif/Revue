@@ -5,12 +5,13 @@
 
 
 
+
   <title>L'Essentiel du monde — Camille &amp; Alex</title>
   <link>https://benoitchapheau-gif.github.io/Revue/podcast.html</link>
   <description>Une revue de presse mondiale, mise en perspective et racontée à deux voix. Camille présente, Alex questionne. Nouvel épisode chaque jour.</description>
   <language>fr-FR</language>
   <copyright>© L'Essentiel du monde</copyright>
-  <lastBuildDate>Thu, 31 Dec 2026 08:20:50 GMT</lastBuildDate>
+  <lastBuildDate>Fri, 01 Jan 2027 07:24:06 GMT</lastBuildDate>
   
   <atom:link href="https://benoitchapheau-gif.github.io/Revue/feed.xml" rel="self" type="application/rss+xml"/>
   <itunes:author>L'Essentiel du monde</itunes:author>
@@ -20,6 +21,16 @@
   <itunes:image href="https://benoitchapheau-gif.github.io/Revue/podcast-cover.svg"/>
   <image><url>https://benoitchapheau-gif.github.io/Revue/podcast-cover.svg</url><title>L'Essentiel du monde — Camille &amp; Alex</title><link>https://benoitchapheau-gif.github.io/Revue/podcast.html</link></image>
   <item>
+    <title>Revue de presse — 1 janvier 2027</title>
+    <description>L&apos;Essentiel du monde, la revue de presse mondiale en dialogue entre Camille et Alex. Épisode du 1 janvier 2027.</description>
+    <guid isPermaLink="false">ma-revue-camille-alex-2027-01-01</guid>
+    <pubDate>Fri, 01 Jan 2027 07:00:00 GMT</pubDate>
+    <enclosure url="https://github.com/benoitchapheau-gif/Revue/releases/download/podcast-latest/revue-2027-01-01.mp3" length="9211512" type="audio/mpeg"/>
+    <itunes:author>L'Essentiel du monde</itunes:author>
+    <itunes:duration>575</itunes:duration>
+    <itunes:episodeType>full</itunes:episodeType>
+  </item>
+<item>
     <title>Revue de presse — 31 décembre 2026</title>
     <description>L'Essentiel du monde, la revue de presse mondiale en dialogue entre Camille et Alex. Épisode du 31 décembre 2026.</description>
     <guid isPermaLink="false">essentiel-du-monde-camille-alex-2026-12-31</guid>
